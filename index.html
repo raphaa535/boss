@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Boss Bet 🛸 Aviator Predictor — Accès Libre</title>
+  <meta name="description" content="Boss Bet - Aviator Predictor sans connexion">
+  <meta name="theme-color" content="#0f0f0f">
+  <style>
+    /* ===== VARIABLES ET RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: 0 0% 6%;
+      --foreground: 0 0% 95%;
+      --card: 0 0% 10%;
+      --card-foreground: 0 0% 95%;
+      --primary: 0 72% 51%;
+      --primary-foreground: 0 0% 100%;
+      --secondary: 0 0% 15%;
+      --secondary-foreground: 0 0% 90%;
+      --muted: 0 0% 18%;
+      --muted-foreground: 0 0% 55%;
+      --accent: 0 0% 20%;
+      --border: 0 0% 18%;
+      --input: 0 0% 15%;
+      --ring: 0 72% 51%;
+      --tour-ratsy: 0 72% 51%;
+      --tour-tsara: 0 0% 95%;
+      --tour-vert: 142 71% 45%;
+      --tour-bleu: 217 91% 60%;
+      --tour-violet: 270 67% 58%;
+    }
+
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', 'Space Grotesk', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== FONDS AVEC IMAGE BG ===== */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="hsl(0,0%,6%)"/><circle cx="50" cy="50" r="40" fill="none" stroke="hsl(0,72%,51%)" stroke-width="0.5" opacity="0.1"/><circle cx="50" cy="50" r="20" fill="none" stroke="hsl(0,72%,51%)" stroke-width="0.5" opacity="0.1"/></svg>');
+      background-size: 200px 200px;
+      opacity: 0.4;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: hsl(var(--primary) / 0.1);
+      filter: blur(100px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== UTILITAIRES ===== */
+    .glass-surface {
+      background: hsla(0, 0%, 100%, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid hsl(var(--border));
+    }
+
+    .glow-red {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.4), 0 0 60px hsl(var(--primary) / 0.1);
+    }
+
+    .glow-red-text {
+      text-shadow: 0 0 20px hsl(var(--primary) / 0.6);
+    }
+
+    .glow-green-text {
+      text-shadow: 0 0 20px hsla(142, 71%, 45%, 0.5);
+    }
+
+    /* ===== LAYOUT PRINCIPAL ===== */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 2rem 1rem 6rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .content-wrapper {
+      width: 100%;
+      max-width: 28rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* ===== NAVIGATION BOTTOM ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: hsla(0, 0%, 6%, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid hsl(var(--border));
+      padding: 0.5rem 1rem;
+    }
+
+    .nav-items {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      max-width: 28rem;
+      margin: 0 auto;
+      height: 4rem;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      background: transparent;
+      border: none;
+      color: hsl(var(--muted-foreground));
+      font-size: 0.75rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: hsl(var(--primary));
+      transform: scale(1.05);
+    }
+
+    .nav-item.active .nav-dot {
+      width: 0.25rem;
+      height: 0.25rem;
+      border-radius: 9999px;
+      background: hsl(var(--primary));
+      margin-top: 0.125rem;
+    }
+
+    .nav-icon {
+      font-size: 1.25rem;
+    }
+
+    .nav-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== COMPOSANTS UI ===== */
+    .card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 1rem;
+      padding: 1.5rem;
+      width: 100%;
+    }
+
+    .input-field {
+      width: 100%;
+      background: hsl(var(--input));
+      border: 1px solid hsl(var(--border));
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      text-align: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.25rem;
+      letter-spacing: 0.2em;
+      color: hsl(var(--foreground));
+      transition: all 0.2s;
+    }
+
+    .input-field:focus {
+      outline: none;
+      ring: 2px solid hsl(var(--primary) / 0.5);
+    }
+
+    .input-field::placeholder {
+      color: hsl(var(--muted-foreground) / 0.4);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.125rem;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      background: hsl(142, 71%, 45%);
+      color: white;
+      box-shadow: 0 0 25px hsla(142, 71%, 45%, 0.4);
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: hsl(142, 71%, 50%);
+    }
+
+    /* ===== CLAVIER FIXE (NE DISPARAÎT JAMAIS) ===== */
+    .keypad-container {
+      width: 100%;
+      margin-top: 1rem;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    .keypad-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .keypad-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .keypad-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .keypad-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.5rem;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      background: hsl(var(--secondary));
+      color: hsl(var(--secondary-foreground));
+      border: 1px solid hsl(var(--border));
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .keypad-btn:hover:not(:disabled) {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+    }
+
+    .keypad-btn:active:not(:disabled) {
+      transform: scale(0.9);
+    }
+
+    .keypad-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .keypad-btn.wide {
+      width: auto;
+      padding: 0 1.5rem;
+    }
+
+    .prediction-card {
+      background: hsla(0, 0%, 100%, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid hsl(var(--border));
+      border-radius: 1rem;
+      padding: 1rem;
+      width: 100%;
+      transition: all 0.5s;
+    }
+
+    .badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== PAGES ===== */
+    .page {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: hsl(var(--primary));
+    }
+
+    .page-subtitle {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-slide-up {
+      animation: slide-up 0.5s ease-out forwards;
+    }
+
+    .hidden-page {
+      display: none !important;
+    }
+
+    .loader {
+      width: 3rem;
+      height: 3rem;
+      border: 3px solid hsl(var(--border));
+      border-top-color: hsl(var(--primary));
+      border-radius: 50%;
+    }
+
+    /* ===== SPLASH SCREEN ===== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: hsl(var(--background));
+      transition: opacity 0.5s;
+    }
+
+    .splash-logo {
+      width: 8rem;
+      height: 8rem;
+      background: linear-gradient(135deg, hsl(var(--primary) / 0.2), transparent);
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      box-shadow: 0 0 60px hsl(var(--primary) / 0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .splash-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: hsl(var(--primary));
+      text-shadow: 0 0 20px hsl(var(--primary) / 0.6);
+      letter-spacing: 0.2em;
+    }
+
+    .splash-subtitle {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      margin-top: 0.5rem;
+    }
+
+    .splash-progress {
+      width: 12rem;
+      height: 0.25rem;
+      background: hsl(var(--muted));
+      border-radius: 9999px;
+      margin-top: 2.5rem;
+      overflow: hidden;
+    }
+
+    .splash-progress-bar {
+      height: 100%;
+      background: hsl(var(--primary));
+      width: 0%;
+      animation: splash-load 1.8s ease-in-out forwards;
+    }
+
+    @keyframes splash-load {
+      0% { width: 0%; }
+      60% { width: 70%; }
+      100% { width: 100%; }
+    }
+  </style>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- SPLASH SCREEN -->
+  <div id="splash-screen">
+    <div class="splash-logo">🛸</div>
+    <h1 class="splash-title">BOSS BET</h1>
+    <p class="splash-subtitle">🛸 AVIATOR PREDICTOR</p>
+    <div class="splash-progress">
+      <div class="splash-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <div class="bg-pattern"></div>
+  <div class="bg-glow"></div>
+
+  <!-- MAIN APP -->
+  <div class="app-container" id="app" style="opacity: 0; transition: opacity 0.5s;">
+    <div class="content-wrapper" id="page-container">
+      <!-- Les pages seront injectées ici par JavaScript -->
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottom-nav" style="display: none;">
+    <div class="nav-items" id="nav-items"></div>
+  </nav>
+
+  <script>
+    (function() {
+      // ========== DONNÉES DE L'APPLICATION ==========
+      const translations = {
+        fr: {
+          appName: "BOSS BET",
+          subtitle: "🛸 AVIATOR PREDICTOR",
+          home: "Accueil",
+          vertRaika: "VERT RAIKA",
+          signal: "Signal",
+          history: "Historique",
+          guide: "Guide",
+          profile: "Profil",
+          departureTime: "Heure de départ",
+          serverSeed: "Graine de serveur",
+          hexChars: "6 caractères hex",
+          predict: "🛩️ PRÉDICTION 🎯",
+          analyzing: "ANALYSE EN COURS...",
+          predictions5: "5 Prédictions successives",
+          clear: "🗑️ Effacer",
+          erase: "← Effacer",
+          empty: "Vider",
+          vertRaikaTime: "Heure du dernier ×5+",
+          vertRaikaMulti: "Multiplicateur ×5+",
+          vertRaikaMultiHint: "Entrez le dernier multiplicateur supérieur à ×5",
+          vertRaikaPrediction: "✅🔥 PRÉDICTION VERT RAIKA",
+          vertRaikaResults: "3 Prédictions Vert Raika",
+          lastViolet: "Dernier multiplicateur violet",
+          lastVioletHint: "Entrez le dernier violet (x2.00 à x4.99)",
+          liveSignal: "SIGNAL LIVE",
+          nextPrediction: "🔄 Prochaine prédiction",
+          noData: "Aucune donnée",
+          delete: "Supprimer",
+          clearAll: "Tout effacer",
+          historyPage: "Historique",
+          guidePage: "À Savoir",
+          myAccount: "Mon compte",
+          subscription: "Abonnement",
+          daysLeft: "jours restants",
+          language: "Langue",
+          logout: "Déconnexion",
+          admin: "Admin",
+          guideRatsy: "Signifie que dans les 20 derniers tours sur l'heure prédite, les bleus (<x2) dominent sous forme de zigzag ou petit rafale de 3 bleus consécutifs.",
+          noticeRatsy: "Attendre que la seconde de la Prédiction soit passée avant de miser.",
+          guideTsara: "Signifie que le tour sera bon avant 10 tours et après 10 tours de l'heure de prédiction : les violets dominent (x2.00 à x4.99) ou une apparition des multiplicateurs rose mineurs (x5 à x13).",
+          noticeTsara: "On peut miser même en avance de la Prédiction car le tour sera bon.",
+          guideVert: "Signifie que dans les 20 derniers tours, il y aura peut-être une rose majeure (x13 à x40) et même une apparition de vert (x50+). Mais ça dépend de votre mise.",
+          noticeVert: "On peut miser même en avance de la Prédiction car le tour sera bon.",
+          guideBleu: "Pareil que le TOUR RATSY mais avec des rafales bleues de 4 tours ou plus en vue.",
+          noticeBleu: "Attendre que la seconde de la Prédiction soit passée avant de miser.",
+          guideViolet: "Pareil que le TOUR TSARA avec apparition de violets consécutifs en garde.",
+          noticeViolet: "On peut miser même en avance de la Prédiction car le tour sera bon.",
+          guideConclusion: "Il faut bien retenir que l'application n'est sûre qu'à 97%. Il ne faut pas se laisser emporter par l'émotion. Il faut miser avec justesse. Si ça casse en trois tentatives, il faut faire une pause."
+        },
+        en: {
+          appName: "BOSS BET",
+          subtitle: "🛸 AVIATOR PREDICTOR",
+          home: "Home",
+          vertRaika: "GREEN RAIKA",
+          signal: "Signal",
+          history: "History",
+          guide: "Guide",
+          profile: "Profile",
+          departureTime: "Departure time",
+          serverSeed: "Server seed",
+          hexChars: "6 hex chars",
+          predict: "🛩️ PREDICTION 🎯",
+          analyzing: "ANALYZING...",
+          predictions5: "5 Successive predictions",
+          clear: "🗑️ Clear",
+          erase: "← Erase",
+          empty: "Empty",
+          vertRaikaTime: "Time of last ×5+",
+          vertRaikaMulti: "Multiplier ×5+",
+          vertRaikaMultiHint: "Enter last multiplier above ×5",
+          vertRaikaPrediction: "✅🔥 GREEN RAIKA PREDICTION",
+          vertRaikaResults: "3 Green Raika Predictions",
+          lastViolet: "Last violet multiplier",
+          lastVioletHint: "Enter last violet (x2.00 to x4.99)",
+          liveSignal: "LIVE SIGNAL",
+          nextPrediction: "🔄 Next prediction",
+          noData: "No data",
+          delete: "Delete",
+          clearAll: "Clear all",
+          historyPage: "History",
+          guidePage: "Guide",
+          myAccount: "My account",
+          subscription: "Subscription",
+          daysLeft: "days left",
+          language: "Language",
+          logout: "Logout",
+          admin: "Admin",
+          guideRatsy: "Means that in the last 20 rounds at the predicted time, blues (<x2) dominate in zigzag or bursts of 3 consecutive blues.",
+          noticeRatsy: "Wait until the second of the Prediction has passed before betting.",
+          guideTsara: "Means the round will be good before 10 rounds and after 10 rounds of the prediction time: violets dominate (x2.00 to x4.99) or minor pink multipliers appear (x5 to x13).",
+          noticeTsara: "You can bet even before the Prediction.",
+          guideVert: "Means that in the last 20 rounds, there may be a major pink (x13 to x40) or a green (x50+).",
+          noticeVert: "You can bet even before the Prediction.",
+          guideBleu: "Same as TOUR RATSY but with blue bursts of 4+ rounds.",
+          noticeBleu: "Wait until the second of the Prediction has passed.",
+          guideViolet: "Same as TOUR TSARA with consecutive violets.",
+          noticeViolet: "You can bet even before the Prediction.",
+          guideConclusion: "Remember the app is only 97% accurate. Don't get emotional. Bet wisely. If it fails three times, take a break."
+        },
+        mg: {
+          appName: "BOSS BET",
+          subtitle: "🛸 AVIATOR PREDICTOR",
+          home: "Fandraisana",
+          vertRaika: "VERT RAIKA",
+          signal: "Famantarana",
+          history: "Tantara",
+          guide: "Torolalana",
+          profile: "Momba",
+          departureTime: "Ora fiaingana",
+          serverSeed: "Voan'ny server",
+          hexChars: "6 litera hex",
+          predict: "🛩️ VINAVINA 🎯",
+          analyzing: "ANALISY...",
+          predictions5: "Vinavina 5 misesy",
+          clear: "🗑️ Fafana",
+          erase: "← Fafana",
+          empty: "Foana",
+          vertRaikaTime: "Ora farany ×5+",
+          vertRaikaMulti: "Multiplicateur ×5+",
+          vertRaikaMultiHint: "Ampidiro ny multiplicateur farany mihoatra ny ×5",
+          vertRaikaPrediction: "✅🔥 VINAVINA VERT RAIKA",
+          vertRaikaResults: "Vinavina 3 Vert Raika",
+          lastViolet: "Violet farany",
+          lastVioletHint: "Ampidiro ny violet farany (x2.00-4.99)",
+          liveSignal: "FAMANTARANA LIVE",
+          nextPrediction: "🔄 Vinavina manaraka",
+          noData: "Tsy misy data",
+          delete: "Fafana",
+          clearAll: "Fafana daholo",
+          historyPage: "Tantara",
+          guidePage: "Torolalana",
+          myAccount: "Kaontiko",
+          subscription: "Famandrihana",
+          daysLeft: "andro sisa",
+          language: "Fiteny",
+          logout: "Hivoaka",
+          admin: "Admin",
+          guideRatsy: "Midika fa ao anatin'ny 20 tour farany amin'ny ora voavinavina, ny manga (<x2) no manjaka amin'ny endrika zigzag na rafale kely 3 manga misesy.",
+          noticeRatsy: "Andraso ho lasa ny segondra amin'ny Vinavina vao mibedy.",
+          guideTsara: "Midika fa tsara ny tour alohan'ny 10 tour sy aorian'ny 10 tour amin'ny ora vinavina: ny violet no manjaka (x2.00-4.99) na misy mavokely madinika (x5-13).",
+          noticeTsara: "Afaka mibedy alohan'ny Vinavina satria tsara ny tour.",
+          guideVert: "Midika fa ao anatin'ny 20 tour farany, mety hisy mavokely lehibe (x13-40) na maitso (x50+).",
+          noticeVert: "Afaka mibedy alohan'ny Vinavina.",
+          guideBleu: "Mitovy amin'ny TOUR RATSY fa misy rafale manga 4+ tour.",
+          noticeBleu: "Andraso ho lasa ny segondra amin'ny Vinavina.",
+          guideViolet: "Mitovy amin'ny TOUR TSARA miaraka amin'ny violet misesy.",
+          noticeViolet: "Afaka mibedy alohan'ny Vinavina.",
+          guideConclusion: "Tsarovy fa 97% ihany ny fahombiazany. Aza entim-pihetseham-po. Mibedya amim-pahendrena. Raha tsy mahomby intelo, mialà kely."
+        }
+      };
+
+      // État global
+      let currentLang = 'fr';
+      let currentPage = 'home';
+      let historyData = [];
+      let predictions = [];
+      let vertRaikaPredictions = [];
+      let signalPrediction = null;
+      let isLoading = false;
+
+      // Variables pour les inputs (page accueil)
+      let homeTimeInput = '';
+      let homeSeedInput = '';
+
+      // Variables pour Vert Raika
+      let vrTimeInput = '';
+      let vrMultInput = '';
+
+      // Variables pour Signal
+      let signalMultInput = '';
+
+      // ========== FONCTIONS UTILITAIRES ==========
+      function t(key) {
+        return translations[currentLang][key] || key;
+      }
+
+      // Gestion historique localStorage
+      function loadHistory() {
+        try {
+          const saved = localStorage.getItem('bossbet_history');
+          if (saved) historyData = JSON.parse(saved);
+          else historyData = [];
+        } catch {
+          historyData = [];
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem('bossbet_history', JSON.stringify(historyData.slice(0, 50)));
+        } catch (e) {}
+      }
+
+      function addHistoryEntry(origin, preds, inputTime, inputSeed) {
+        const entry = {
+          id: Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
+          origin,
+          predictions: preds,
+          inputTime: inputTime || '',
+          inputSeed: inputSeed || '',
+          createdAt: new Date().toISOString()
+        };
+        historyData = [entry, ...historyData].slice(0, 50);
+        saveHistory();
+      }
+
+      function deleteHistoryEntry(id) {
+        historyData = historyData.filter(e => e.id !== id);
+        saveHistory();
+        if (currentPage === 'history') renderPage('history');
+      }
+
+      function clearAllHistory() {
+        historyData = [];
+        saveHistory();
+        if (currentPage === 'history') renderPage('history');
+      }
+
+      // ========== ALGORITHMES DE PRÉDICTION (ORIGINAUX) ==========
+      function generatePredictions(timeStr, seedStr) {
+        if (!/^\d{2}:\d{2}:\d{2}$/.test(timeStr) || seedStr.length !== 6) return [];
+        
+        const [h, m, s] = timeStr.split(':').map(Number);
+        const baseTime = h * 3600 + m * 60 + s;
+        
+        let seed = 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          seed = (seed * 31 + seedStr.charCodeAt(i)) & 0xFFFFFFFF;
+        }
+        
+        const results = [];
+        let currentTime = baseTime;
+        
+        for (let i = 0; i < 5; i++) {
+          const endLimit = baseTime + 420;
+          let offset = 59 + (seed % 32);
+          if ((seed % 100) < 40) offset += 30 + (seed % 40);
+          
+          let predTime = currentTime + offset;
+          const M = 5 - i;
+          if (predTime > endLimit && i > 0) {
+            predTime = endLimit - (M - 1) * 59;
+            if (predTime <= currentTime) predTime = currentTime + 59;
+          }
+          currentTime = predTime;
+          
+          const hours = Math.floor(predTime / 3600) % 24;
+          const mins = Math.floor((predTime % 3600) / 60);
+          const secs = predTime % 60;
+          const timeFormatted = `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+          
+          const r = (seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF) % 100;
+          let tour;
+          if (r < 30) tour = { emoji: '🚨', label: 'TOUR RATSY', colorVar: '--tour-ratsy' };
+          else if (r < 55) tour = { emoji: '🤍', label: 'TOUR TSARA', colorVar: '--tour-tsara' };
+          else if (r < 75) tour = { emoji: '💚', label: 'TOUR VERT', colorVar: '--tour-vert' };
+          else if (r < 90) tour = { emoji: '💙', label: 'RAFALE BLEU', colorVar: '--tour-bleu' };
+          else tour = { emoji: '💜', label: 'RAFALE VIOLET', colorVar: '--tour-violet' };
+          
+          const isDanger = tour.colorVar === '--tour-ratsy' || tour.colorVar === '--tour-bleu';
+          let target, risk, danger;
+          if (isDanger) {
+            target = 1.5 + (seed % 600) / 100;
+            risk = target + 0.5 + (seed % 200) / 100;
+            if (risk > 9.99) risk = 9.99;
+            danger = 10 + (seed % 15);
+          } else {
+            target = 2.5 + (seed % 1250) / 100;
+            risk = target + 0.5 + (seed % 300) / 100;
+            if (risk > 15) risk = 15;
+            danger = 25 + (seed % 76);
+          }
+          
+          results.push({
+            time: timeFormatted,
+            target: target.toFixed(2) + 'x',
+            risk: risk.toFixed(2) + 'x',
+            danger: danger.toFixed(2) + 'x',
+            tour
+          });
+        }
+        return results;
+      }
+
+      function generateVertRaika(timeStr, mult) {
+        if (!/^\d{2}:\d{2}$/.test(timeStr)) return [];
+        const multVal = parseFloat(mult);
+        if (isNaN(multVal) || multVal < 5) return [];
+        
+        const [h, m] = timeStr.split(':').map(Number);
+        if (h > 23 || m > 59) return [];
+        
+        const baseSec = h * 3600 + m * 60;
+        let seed = Math.round(multVal * 100) ^ baseSec * 31;
+        
+        const rnd = (max) => {
+          seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF;
+          return seed % max;
+        };
+        
+        const times = [
+          (baseSec + 4*60 + rnd(60)) % 86400,
+          (baseSec + 5*60 + 40 + rnd(2*60 + 20)) % 86400,
+          (baseSec + 8*60 + rnd(2*60)) % 86400
+        ];
+        
+        return times.map(t => {
+          const hh = Math.floor(t / 3600) % 24;
+          const mm = Math.floor((t % 3600) / 60);
+          const ss = t % 60;
+          const timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+          
+          const r = rnd(100);
+          let tour;
+          if (r < 30) tour = { emoji: '🚨', label: 'TOUR RATSY', colorVar: '--tour-ratsy' };
+          else if (r < 55) tour = { emoji: '🤍', label: 'TOUR TSARA', colorVar: '--tour-tsara' };
+          else if (r < 75) tour = { emoji: '💚', label: 'TOUR VERT', colorVar: '--tour-vert' };
+          else if (r < 90) tour = { emoji: '💙', label: 'RAFALE BLEU', colorVar: '--tour-bleu' };
+          else tour = { emoji: '💜', label: 'RAFALE VIOLET', colorVar: '--tour-violet' };
+          
+          const isDanger = tour.colorVar === '--tour-ratsy' || tour.colorVar === '--tour-bleu';
+          let target, risk, danger;
+          if (isDanger) {
+            target = 1.5 + rnd(600) / 100;
+            risk = target + 0.5 + rnd(200) / 100;
+            if (risk > 9.99) risk = 9.99;
+            danger = 10 + rnd(15);
+          } else {
+            target = 2.5 + rnd(1250) / 100;
+            risk = target + 0.5 + rnd(300) / 100;
+            if (risk > 15) risk = 15;
+            danger = 25 + rnd(76);
+          }
+          
+          return {
+            time: timeStr,
+            target: target.toFixed(2) + 'x',
+            risk: risk.toFixed(2) + 'x',
+            danger: danger.toFixed(2) + 'x',
+            tour
+          };
+        });
+      }
+
+      function generateSignal(mult) {
+        const val = parseFloat(mult);
+        if (isNaN(val) || val < 2 || val > 4.99) return null;
+        
+        let seed = Math.round(val * 100);
+        const rnd = (max) => {
+          seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF;
+          return seed % max;
+        };
+        
+        const now = new Date();
+        const baseSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const offset = 59 + rnd(120);
+        const predSec = (baseSec + offset) % 86400;
+        
+        const hh = Math.floor(predSec / 3600) % 24;
+        const mm = Math.floor((predSec % 3600) / 60);
+        const ss = predSec % 60;
+        const timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+        
+        const r = rnd(100);
+        let tour;
+        if (r < 30) tour = { emoji: '🚨', label: 'TOUR RATSY', colorVar: '--tour-ratsy' };
+        else if (r < 55) tour = { emoji: '🤍', label: 'TOUR TSARA', colorVar: '--tour-tsara' };
+        else if (r < 75) tour = { emoji: '💚', label: 'TOUR VERT', colorVar: '--tour-vert' };
+        else if (r < 90) tour = { emoji: '💙', label: 'RAFALE BLEU', colorVar: '--tour-bleu' };
+        else tour = { emoji: '💜', label: 'RAFALE VIOLET', colorVar: '--tour-violet' };
+        
+        const isDanger = tour.colorVar === '--tour-ratsy' || tour.colorVar === '--tour-bleu';
+        let target, risk, danger;
+        if (isDanger) {
+          target = 1.5 + rnd(600) / 100;
+          risk = target + 0.5 + rnd(200) / 100;
+          if (risk > 9.99) risk = 9.99;
+          danger = 10 + rnd(15);
+        } else {
+          target = 2.5 + rnd(1250) / 100;
+          risk = target + 0.5 + rnd(300) / 100;
+          if (risk > 15) risk = 15;
+          danger = 25 + rnd(76);
+        }
+        
+        return {
+          time: timeStr,
+          target: target.toFixed(2) + 'x',
+          risk: risk.toFixed(2) + 'x',
+          danger: danger.toFixed(2) + 'x',
+          tour
+        };
+      }
+
+      // ========== RENDU DES PAGES ==========
+      function renderHomePage() {
+        const container = document.getElementById('page-container');
+        
+        container.innerHTML = `
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title glow-red-text">${t('appName')}</h1>
+              <p class="page-subtitle">${t('subtitle')}</p>
+            </div>
+            
+            <div class="w-full space-y-4">
+              <div>
+                <label class="text-xs font-display uppercase tracking-widest text-muted-foreground mb-2 block">${t('departureTime')}</label>
+                <input type="text" id="home-time" value="${homeTimeInput}" placeholder="HH:MM:SS" maxlength="8" class="input-field">
+              </div>
+              
+              <div>
+                <label class="text-xs font-display uppercase tracking-widest text-muted-foreground mb-2 block">${t('serverSeed')}</label>
+                <input type="text" id="home-seed" value="${homeSeedInput}" placeholder="${t('hexChars')}" maxlength="6" class="input-field" readonly>
+              </div>
+            </div>
+
+            <!-- CLAVIER HEX FIXE (TOUJOURS VISIBLE) -->
+            <div class="keypad-container">
+              <div class="keypad-title">Clavier hexadécimal</div>
+              <div class="keypad-grid">
+                ${[['1','2','3','4','5'], ['6','7','8','9','0'], ['a','b','c','d','e','f']].map((row, i) => `
+                  <div class="keypad-row">
+                    ${row.map(key => `<button class="keypad-btn" data-hex="${key}" ${homeSeedInput.length >= 6 ? 'disabled' : ''}>${key}</button>`).join('')}
+                  </div>
+                `).join('')}
+                <div class="keypad-row">
+                  <button class="keypad-btn wide" id="erase-btn" ${homeSeedInput.length === 0 ? 'disabled' : ''}>${t('erase')}</button>
+                  <button class="keypad-btn wide" id="clear-btn" ${homeSeedInput.length === 0 ? 'disabled' : ''}>${t('empty')}</button>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary" id="predict-btn" ${homeTimeInput.length !== 8 || homeSeedInput.length !== 6 ? 'disabled' : ''}>${t('predict')}</button>
+            
+            ${isLoading ? `
+              <div class="flex flex-col items-center gap-3 animate-pulse mt-10">
+                <div class="loader"></div>
+                <p class="font-display text-muted-foreground text-sm tracking-widest">${t('analyzing')}</p>
+              </div>
+            ` : ''}
+            
+            ${predictions.length > 0 && !isLoading ? `
+              <div class="w-full space-y-3 animate-slide-up mt-8">
+                <h2 class="font-display text-sm uppercase tracking-widest text-muted-foreground text-center mb-2">${t('predictions5')}</h2>
+                ${predictions.map((p, idx) => `
+                  <div class="prediction-card">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="font-display text-xs text-muted-foreground">#${idx+1}</span>
+                        <span class="font-display text-xl font-bold text-primary glow-red-text tracking-wider">${p.time}</span>
+                      </div>
+                      <div class="badge" style="color: hsl(var(${p.tour.colorVar})); background: hsl(var(${p.tour.colorVar}) / 0.12); border: 1px solid hsl(var(${p.tour.colorVar}) / 0.3);">
+                        ${p.tour.emoji} ${p.tour.label}
+                      </div>
+                    </div>
+                    <div class="flex gap-4 text-sm font-display mt-2">
+                      <span class="text-primary">❤️ ${p.target}</span>
+                      <span class="text-muted-foreground">🖤 ${p.risk}</span>
+                      <span class="text-pink-400">💘 ${p.danger}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+            
+            ${historyData.length > 1 ? `
+              <div class="w-full space-y-3 mt-8">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display text-sm uppercase tracking-widest text-muted-foreground">${t('history')}</h2>
+                  <button class="text-xs font-display text-destructive hover:text-destructive/80 transition-colors" id="clear-recent">${t('clear')}</button>
+                </div>
+                ${historyData.slice(1, 4).map(entry => `
+                  <div class="glass-surface border border-border rounded-xl px-4 py-3 space-y-1">
+                    <p class="text-xs text-muted-foreground font-display">${entry.inputTime || ''} • ${entry.inputSeed || ''}</p>
+                    ${entry.predictions.slice(0, 2).map(p => `
+                      <div class="flex items-center justify-between text-sm">
+                        <span class="font-display text-foreground tracking-wider">${p.time}</span>
+                        <div class="flex items-center gap-2">
+                          <span style="color: hsl(var(${p.tour.colorVar}))">${p.tour.emoji}</span>
+                          <span class="text-primary">${p.target}</span>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+        
+        // Événements
+        const timeField = document.getElementById('home-time');
+        if (timeField) {
+          timeField.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/[^0-9]/g, '');
+            if (val.length > 6) val = val.slice(0, 6);
+            let formatted = '';
+            for (let i = 0; i < val.length; i++) {
+              if (i === 2 || i === 4) formatted += ':';
+              formatted += val[i];
+            }
+            homeTimeInput = formatted;
+            renderHomePage();
+          });
+        }
+        
+        document.querySelectorAll('[data-hex]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (homeSeedInput.length < 6) {
+              homeSeedInput += btn.dataset.hex;
+              renderHomePage();
+            }
+          });
+        });
+        
+        const eraseBtn = document.getElementById('erase-btn');
+        if (eraseBtn) {
+          eraseBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            homeSeedInput = homeSeedInput.slice(0, -1);
+            renderHomePage();
+          });
+        }
+        
+        const clearBtn = document.getElementById('clear-btn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            homeSeedInput = '';
+            renderHomePage();
+          });
+        }
+        
+        const predictBtn = document.getElementById('predict-btn');
+        if (predictBtn) {
+          predictBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLoading = true;
+            renderHomePage();
+            
+            setTimeout(() => {
+              const newPreds = generatePredictions(homeTimeInput, homeSeedInput);
+              predictions = newPreds;
+              if (newPreds.length) {
+                addHistoryEntry('accueil', newPreds, homeTimeInput, homeSeedInput);
+              }
+              isLoading = false;
+              renderHomePage();
+            }, 1800);
+          });
+        }
+        
+        const clearRecent = document.getElementById('clear-recent');
+        if (clearRecent) {
+          clearRecent.addEventListener('click', () => {
+            if (historyData.length > 0) {
+              historyData = [historyData[0]];
+              saveHistory();
+              renderHomePage();
+            }
+          });
+        }
+      }
+
+      function renderVertRaikaPage() {
+        const container = document.getElementById('page-container');
+        
+        container.innerHTML = `
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title" style="color: hsl(142,71%,45%); text-shadow: 0 0 20px hsla(142,71%,45%,0.5);">🚀🔥 ${t('vertRaika')}</h1>
+            </div>
+            
+            <div class="w-full space-y-4">
+              <div>
+                <label class="text-xs font-display uppercase tracking-widest text-muted-foreground mb-2 block">⏰ ${t('vertRaikaTime')}</label>
+                <input type="text" id="vr-time" value="${vrTimeInput}" placeholder="HH:MM" maxlength="5" class="input-field">
+              </div>
+              
+              <div>
+                <label class="text-xs font-display uppercase tracking-widest text-muted-foreground mb-2 block">💎 ${t('vertRaikaMulti')}</label>
+                <input type="number" step="0.01" min="5" id="vr-mult" value="${vrMultInput}" placeholder="x5.00+" class="input-field">
+                <p class="text-[10px] font-display text-muted-foreground mt-1 text-center">${t('vertRaikaMultiHint')}</p>
+              </div>
+              
+              <button class="btn btn-green" id="vr-predict-btn" ${!/^\d{2}:\d{2}$/.test(vrTimeInput) || !(parseFloat(vrMultInput) >= 5) ? 'disabled' : ''}>${t('vertRaikaPrediction')}</button>
+            </div>
+            
+            ${isLoading ? `
+              <div class="flex flex-col items-center gap-3 animate-pulse mt-8">
+                <div class="loader" style="border-top-color: hsl(142,71%,45%);"></div>
+                <p class="font-display text-sm text-muted-foreground tracking-widest">${t('analyzing')}</p>
+              </div>
+            ` : ''}
+            
+            ${vertRaikaPredictions.length > 0 && !isLoading ? `
+              <div class="w-full space-y-3 animate-slide-up mt-4">
+                <h2 class="font-display text-sm uppercase tracking-widest text-muted-foreground text-center mb-2">${t('vertRaikaResults')}</h2>
+                ${vertRaikaPredictions.map((p, idx) => `
+                  <div class="prediction-card">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="font-display text-xs text-muted-foreground">#${idx+1}</span>
+                        <span class="font-display text-xl font-bold" style="color: hsl(142,71%,45%); text-shadow: 0 0 10px hsla(142,71%,45%,0.4);">${p.time}</span>
+                      </div>
+                      <div class="badge" style="color: hsl(var(${p.tour.colorVar})); background: hsl(var(${p.tour.colorVar}) / 0.12); border: 1px solid hsl(var(${p.tour.colorVar}) / 0.3);">
+                        ${p.tour.emoji} ${p.tour.label}
+                      </div>
+                    </div>
+                    <div class="flex gap-4 text-sm font-display mt-2">
+                      <span class="text-primary">❤️ ${p.target}</span>
+                      <span class="text-muted-foreground">🖤 ${p.risk}</span>
+                      <span class="text-pink-400">💘 ${p.danger}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+        
+        const timeField = document.getElementById('vr-time');
+        if (timeField) {
+          timeField.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/[^0-9]/g, '');
+            if (val.length > 4) val = val.slice(0, 4);
+            let formatted = '';
+            for (let i = 0; i < val.length; i++) {
+              if (i === 2) formatted += ':';
+              formatted += val[i];
+            }
+            vrTimeInput = formatted;
+            renderVertRaikaPage();
+          });
+        }
+        
+        const multField = document.getElementById('vr-mult');
+        if (multField) {
+          multField.addEventListener('input', (e) => {
+            vrMultInput = e.target.value;
+            renderVertRaikaPage();
+          });
+        }
+        
+        const predictBtn = document.getElementById('vr-predict-btn');
+        if (predictBtn) {
+          predictBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLoading = true;
+            renderVertRaikaPage();
+            
+            setTimeout(() => {
+              vertRaikaPredictions = generateVertRaika(vrTimeInput, vrMultInput);
+              if (vertRaikaPredictions.length) {
+                addHistoryEntry('vert-raika', vertRaikaPredictions, vrTimeInput, vrMultInput);
+              }
+              isLoading = false;
+              renderVertRaikaPage();
+            }, 2000);
+          });
+        }
+      }
+
+      function renderSignalPage() {
+        const container = document.getElementById('page-container');
+        
+        container.innerHTML = `
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title glow-red-text">🎯 ${t('liveSignal')}</h1>
+            </div>
+            
+            <div class="w-full space-y-4">
+              <div>
+                <label class="text-xs font-display uppercase tracking-widest text-muted-foreground mb-2 block">💜 ${t('lastViolet')}</label>
+                <input type="number" step="0.01" min="2" max="4.99" id="signal-mult" value="${signalMultInput}" placeholder="2.00 — 4.99" class="input-field">
+                <p class="text-[10px] font-display text-muted-foreground mt-1 text-center">${t('lastVioletHint')}</p>
+              </div>
+              
+              <button class="btn btn-primary" id="signal-predict-btn" ${!(parseFloat(signalMultInput) >= 2 && parseFloat(signalMultInput) <= 4.99) ? 'disabled' : ''}>🎯 ${t('liveSignal')}</button>
+            </div>
+            
+            ${isLoading ? `
+              <div class="flex flex-col items-center gap-3 animate-pulse mt-8">
+                <div class="loader"></div>
+                <p class="font-display text-sm text-muted-foreground tracking-widest">${t('analyzing')}</p>
+              </div>
+            ` : ''}
+            
+            ${signalPrediction && !isLoading ? `
+              <div class="w-full space-y-6 animate-slide-up mt-4">
+                <div class="text-center">
+                  <p class="font-display text-6xl font-bold text-primary glow-red-text tracking-wider">${signalPrediction.time}</p>
+                </div>
+                <div class="flex justify-center">
+                  <div class="px-6 py-3 rounded-xl font-display text-lg font-bold tracking-wider" style="color: hsl(var(${signalPrediction.tour.colorVar})); background: hsl(var(${signalPrediction.tour.colorVar}) / 0.15); border: 2px solid hsl(var(${signalPrediction.tour.colorVar}) / 0.4); box-shadow: 0 0 30px hsl(var(${signalPrediction.tour.colorVar}) / 0.2);">
+                    ${signalPrediction.tour.emoji} ${signalPrediction.tour.label}
+                  </div>
+                </div>
+                <div class="flex justify-center gap-6 text-2xl font-display font-bold">
+                  <span class="text-primary">❤️ ${signalPrediction.target}</span>
+                  <span class="text-muted-foreground">🖤 ${signalPrediction.risk}</span>
+                  <span class="text-pink-400">💘 ${signalPrediction.danger}</span>
+                </div>
+                <button class="btn btn-primary" id="signal-again-btn">🔄 ${t('nextPrediction')}</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        
+        const multField = document.getElementById('signal-mult');
+        if (multField) {
+          multField.addEventListener('input', (e) => {
+            signalMultInput = e.target.value;
+            renderSignalPage();
+          });
+        }
+        
+        const predictBtn = document.getElementById('signal-predict-btn');
+        if (predictBtn) {
+          predictBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLoading = true;
+            renderSignalPage();
+            
+            setTimeout(() => {
+              signalPrediction = generateSignal(signalMultInput);
+              if (signalPrediction) {
+                addHistoryEntry('signal', [signalPrediction], signalMultInput, '');
+              }
+              isLoading = false;
+              renderSignalPage();
+            }, 2000);
+          });
+        }
+        
+        const againBtn = document.getElementById('signal-again-btn');
+        if (againBtn) {
+          againBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            signalMultInput = '';
+            signalPrediction = null;
+            renderSignalPage();
+          });
+        }
+      }
+
+      function renderHistoryPage() {
+        const container = document.getElementById('page-container');
+        const grouped = historyData.reduce((acc, entry) => {
+          const origin = entry.origin || 'autres';
+          if (!acc[origin]) acc[origin] = [];
+          acc[origin].push(entry);
+          return acc;
+        }, {});
+        
+        const originNames = {
+          'accueil': t('home'),
+          'vert-raika': t('vertRaika'),
+          'signal': t('signal'),
+          'autres': 'Autres'
+        };
+        
+        container.innerHTML = `
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title glow-red-text">📜 ${t('historyPage')}</h1>
+            </div>
+            
+            ${historyData.length === 0 ? `
+              <p class="text-muted-foreground font-display text-sm mt-8">${t('noData')}</p>
+            ` : `
+              <button class="self-end text-xs font-display text-destructive hover:text-destructive/80 transition-colors mb-2" id="clear-all">🗑️ ${t('clearAll')}</button>
+              
+              <div class="w-full space-y-4">
+                ${Object.entries(grouped).map(([origin, entries]) => `
+                  <div class="space-y-2">
+                    <h2 class="font-display text-xs uppercase tracking-widest text-muted-foreground border-b border-border pb-1">${originNames[origin] || origin}</h2>
+                    ${entries.map(entry => `
+                      <div class="glass-surface border border-border rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="text-[10px] font-display text-muted-foreground">${new Date(entry.createdAt).toLocaleString()}</span>
+                          <button class="text-[10px] font-display text-destructive hover:text-destructive/80 transition-colors delete-entry" data-id="${entry.id}">✕ ${t('delete')}</button>
+                        </div>
+                        ${entry.predictions.map((p, idx) => `
+                          <div class="flex items-center justify-between text-sm">
+                            <div class="flex items-center gap-2">
+                              <span class="font-display text-xs text-muted-foreground">#${idx+1}</span>
+                              <span class="font-display font-bold text-primary tracking-wider">${p.time}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                              <span class="text-xs font-bold" style="color: hsl(var(${p.tour.colorVar}))">${p.tour.emoji}</span>
+                              <span class="text-primary text-xs">❤️${p.target}</span>
+                              <span class="text-muted-foreground text-xs">🖤${p.risk}</span>
+                              <span class="text-pink-400 text-xs">💘${p.danger}</span>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+        
+        document.querySelectorAll('.delete-entry').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.currentTarget.dataset.id;
+            deleteHistoryEntry(id);
+          });
+        });
+        
+        const clearAll = document.getElementById('clear-all');
+        if (clearAll) {
+          clearAll.addEventListener('click', clearAllHistory);
+        }
+      }
+
+      function renderGuidePage() {
+        const container = document.getElementById('page-container');
+        const guides = [
+          { emoji: '🚨', label: 'TOUR RATSY', colorVar: '--tour-ratsy', desc: t('guideRatsy'), notice: t('noticeRatsy') },
+          { emoji: '🤍', label: 'TOUR TSARA', colorVar: '--tour-tsara', desc: t('guideTsara'), notice: t('noticeTsara') },
+          { emoji: '💚', label: 'TOUR VERT', colorVar: '--tour-vert', desc: t('guideVert'), notice: t('noticeVert') },
+          { emoji: '💙', label: 'TOUR BLEU', colorVar: '--tour-bleu', desc: t('guideBleu'), notice: t('noticeBleu') },
+          { emoji: '💜', label: 'TOUR VIOLET', colorVar: '--tour-violet', desc: t('guideViolet'), notice: t('noticeViolet') }
+        ];
+        
+        container.innerHTML = `
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title glow-red-text">📓 ${t('guidePage')}</h1>
+            </div>
+            
+            <div class="w-full space-y-4">
+              ${guides.map(g => `
+                <div class="glass-surface border rounded-xl p-4 space-y-2" style="border-color: hsl(var(${g.colorVar}) / 0.4);">
+                  <div class="flex items-center gap-2">
+                    <span class="text-2xl">${g.emoji}</span>
+                    <h2 class="font-display text-sm font-bold tracking-wider" style="color: hsl(var(${g.colorVar}));">${g.label}</h2>
+                  </div>
+                  <p class="text-sm text-foreground leading-relaxed">${g.desc}</p>
+                  <div class="rounded-lg px-3 py-2 mt-2" style="background: hsl(var(${g.colorVar}) / 0.08); border: 1px solid hsl(var(${g.colorVar}) / 0.2);">
+                    <p class="text-xs font-display tracking-wider text-muted-foreground">
+                      <span class="font-bold" style="color: hsl(var(${g.colorVar}));">NOTICE :</span>
+                      <span class="text-foreground/80"> ${g.notice}</span>
+                    </p>
+                  </div>
+                </div>
+              `).join('')}
+              
+              <div class="glass-surface border border-primary/40 rounded-xl p-4 mt-6">
+                <h2 class="font-display text-sm font-bold tracking-wider text-primary mb-2">⚠️ CONCLUSION</h2>
+                <p class="text-sm text-foreground leading-relaxed">${t('guideConclusion')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProfilePage() {
+        const container = document.getElementById('page-container');
+        const languages = [
+          { code: 'fr', name: 'Français', flag: '🇫🇷' },
+          { code: 'en', name: 'English', flag: '🇬🇧' },
+          { code: 'mg', name: 'Malagasy', flag: '🇲🇬' }
+        ];
+        
+        container.innerHTML = `
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title glow-red-text">👤 ${t('myAccount')}</h1>
+            </div>
+            
+            <div class="flex flex-col items-center gap-3 w-full">
+              <div class="w-20 h-20 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center glow-red">
+                <span class="font-display text-3xl text-primary">👤</span>
+              </div>
+              <div class="text-center">
+                <p class="font-display text-lg font-bold text-foreground tracking-wider">Pilote</p>
+                <p class="font-display text-xs text-muted-foreground uppercase tracking-widest">🛩️ Accès libre</p>
+              </div>
+            </div>
+            
+            <div class="glass-surface border border-border rounded-xl p-4 w-full space-y-2">
+              <h2 class="font-display text-xs uppercase tracking-widest text-muted-foreground">${t('subscription')}</h2>
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm text-foreground">⏳ ${t('subscription')}</span>
+                <span class="font-display text-sm font-bold text-primary">∞ ${t('daysLeft')}</span>
+              </div>
+            </div>
+            
+            <div class="glass-surface border border-border rounded-xl p-4 w-full space-y-3">
+              <h2 class="font-display text-xs uppercase tracking-widest text-muted-foreground">🌍 ${t('language')}</h2>
+              <div class="flex gap-2">
+                ${languages.map(l => `
+                  <button class="flex-1 py-2.5 rounded-lg font-display text-xs tracking-wider transition-all lang-btn ${currentLang === l.code ? 'bg-primary text-primary-foreground glow-red' : 'bg-secondary text-secondary-foreground hover:brightness-110'}" data-lang="${l.code}">
+                    ${l.flag} ${l.name}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const lang = e.currentTarget.dataset.lang;
+            if (lang) {
+              currentLang = lang;
+              renderNav();
+              renderPage(currentPage);
+            }
+          });
+        });
+      }
+
+      // ========== RENDU DE LA NAVIGATION ==========
+      function renderNav() {
+        const navItems = [
+          { id: 'home', icon: '🏠', label: t('home') },
+          { id: 'vert-raika', icon: '🚀', label: t('vertRaika') },
+          { id: 'signal', icon: '🎯', label: t('signal') },
+          { id: 'history', icon: '📜', label: t('history') },
+          { id: 'guide', icon: '📓', label: t('guidePage') },
+          { id: 'profile', icon: '👤', label: t('profile') }
+        ];
+        
+        const navContainer = document.getElementById('nav-items');
+        navContainer.innerHTML = navItems.map(item => `
+          <button class="nav-item ${currentPage === item.id ? 'active' : ''}" data-page="${item.id}">
+            <span class="nav-icon">${item.icon}</span>
+            <span class="nav-label">${item.label}</span>
+            ${currentPage === item.id ? '<div class="nav-dot"></div>' : ''}
+          </button>
+        `).join('');
+        
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const page = e.currentTarget.dataset.page;
+            if (page) {
+              currentPage = page;
+              renderNav();
+              renderPage(page);
+            }
+          });
+        });
+        
+        document.getElementById('bottom-nav').style.display = 'block';
+      }
+
+      function renderPage(page) {
+        switch(page) {
+          case 'home': renderHomePage(); break;
+          case 'vert-raika': renderVertRaikaPage(); break;
+          case 'signal': renderSignalPage(); break;
+          case 'history': renderHistoryPage(); break;
+          case 'guide': renderGuidePage(); break;
+          case 'profile': renderProfilePage(); break;
+          default: renderHomePage();
+        }
+      }
+
+      // ========== INITIALISATION ==========
+      window.addEventListener('load', () => {
+        loadHistory();
+        
+        // Splash screen
+        setTimeout(() => {
+          const splash = document.getElementById('splash-screen');
+          if (splash) {
+            splash.style.opacity = '0';
+            setTimeout(() => {
+              splash.style.display = 'none';
+              document.getElementById('app').style.opacity = '1';
+            }, 500);
+          }
+        }, 2800);
+        
+        // Rendu initial
+        renderNav();
+        renderPage('home');
+      });
+    })();
+  </script>
+
+  <style>
+    /* Styles additionnels pour compléter */
+    .text-muted-foreground { color: hsl(var(--muted-foreground)); }
+    .text-primary { color: hsl(var(--primary)); }
+    .text-pink-400 { color: #f472b6; }
+    .text-destructive { color: hsl(var(--destructive, 0 84.2% 60.2%)); }
+    .bg-primary { background: hsl(var(--primary)); }
+    .bg-secondary { background: hsl(var(--secondary)); }
+    .bg-destructive { background: hsl(var(--destructive, 0 84.2% 60.2%)); }
+    .border-border { border-color: hsl(var(--border)); }
+    .border-primary { border-color: hsl(var(--primary)); }
+    .w-full { width: 100%; }
+    .max-w-sm { max-width: 24rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mt-10 { margin-top: 2.5rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .self-end { align-self: flex-end; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-6xl { font-size: 3.75rem; }
+    .font-bold { font-weight: 700; }
+    .font-display { font-family: 'Orbitron', monospace; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .uppercase { text-transform: uppercase; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-t-transparent { border-top-color: transparent; }
+    .opacity-0 { opacity: 0; }
+    .transition-all { transition: all 0.2s; }
+    .transition-colors { transition: color 0.2s, background-color 0.2s; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .z-50 { z-index: 50; }
+    .z-\[9999\] { z-index: 9999; }
+    .loader {
+      width: 3rem;
+      height: 3rem;
+      border: 3px solid hsl(var(--border));
+      border-top-color: hsl(var(--primary));
+      border-radius: 50%;
+    }
+  </style>
+</body>
+</html>
